@@ -45,27 +45,53 @@
 
 ### 1.4 エンドポイント一覧
 
+#### 認証API
 メソッド | エンドポイント | 説明 | 認証要否
 --|--|--|--
 POST | /auth/register | ユーザー登録 | 不要
 POST | /auth/login | ログイン | 不要
 POST | /auth/logout | ログアウト | 必要
+
+#### ボードAPI
+メソッド | エンドポイント | 説明 | 認証要否
+--|--|--|--
 GET | /boards | ボード一覧取得 | 必要
 POST | /boards | ボード作成 | 必要
 GET | /boards/{board_id} | ボード詳細取得 | 必要
 PUT | /boards/{board_id} | ボード更新 | 必要
 DELETE | /boards/{board_id} | ボード削除 | 必要
+
+#### リストAPI
+メソッド | エンドポイント | 説明 | 認証要否
+--|--|--|--
+GET | /boards/{board_id}/lists | リスト一覧取得 | 必要
 POST | /boards/{board_id}/lists | リスト作成 | 必要
+GET | /boards/{board_id}/lists/{list_id} | リスト詳細取得 | 必要
 PUT | /boards/{board_id}/lists/{list_id} | リスト更新 | 必要
 DELETE | /boards/{board_id}/lists/{list_id} | リスト削除 | 必要
 PATCH | /boards/{board_id}/lists/reorder | リスト並び替え | 必要
+
+#### タスクAPI
+メソッド | エンドポイント | 説明 | 認証要否
+--|--|--|--
+GET | /boards/{board_id}/lists/{list_id}/tasks | タスク一覧取得 | 必要
 POST | /boards/{board_id}/lists/{list_id}/tasks | タスク作成 | 必要
+GET | /boards/{board_id}/lists/{list_id}/tasks/{task_id} | タスク詳細取得 | 必要
 PUT | /boards/{board_id}/lists/{list_id}/tasks/{task_id} | タスク更新 | 必要
 DELETE | /boards/{board_id}/lists/{list_id}/tasks/{task_id} | タスク削除 | 必要
 PATCH | /boards/{board_id}/lists/{list_id}/tasks/{task_id}/move | タスク移動 | 必要
+
+#### コメントAPI
+メソッド | エンドポイント | 説明 | 認証要否
+--|--|--|--
 GET | /boards/{board_id}/lists/{list_id}/tasks/{task_id}/comments | コメント一覧取得 | 必要
 POST | /boards/{board_id}/lists/{list_id}/tasks/{task_id}/comments | コメント作成 | 必要
+PUT | /boards/{board_id}/lists/{list_id}/tasks/{task_id}/comments/{comment_id} | コメント更新 | 必要
 DELETE | /boards/{board_id}/lists/{list_id}/tasks/{task_id}/comments/{comment_id} | コメント削除 | 必要
+
+#### タグAPI
+メソッド | エンドポイント | 説明 | 認証要否
+--|--|--|--
 GET | /boards/{board_id}/tags | タグ一覧取得 | 必要
 POST | /boards/{board_id}/tags | タグ作成 | 必要
 PUT | /boards/{board_id}/tags/{tag_id} | タグ更新 | 必要
